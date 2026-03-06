@@ -133,6 +133,14 @@ struct Vector3D {
     float x = 0.0;
     float y = 0.0;
     float z = 0.0;
+
+    bool operator==(Vector3D const &rhs) const {
+        return x == rhs.x && y == rhs.y && z == rhs.z;
+    }
+
+    bool operator!=(Vector3D const &rhs) const {
+        return !(*this == rhs);
+    }
 };
 
 Vector3D interpolate(
